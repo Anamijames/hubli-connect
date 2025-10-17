@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubli Connect - Find Local Technicians</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="fas fa-tools"></i>
+                <span>Hubli Connect</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#services" class="nav-link" data-section="services">Services</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <button class="login-btn" id="loginBtn">
+                    <i class="fas fa-user"></i> Login
+                </button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span class="user-name" id="userName"></span>
+                    <div class="user-dropdown">
+                        <button id="adminPanelBtn" style="display: none;">Admin Panel</button>
+                        <button id="requestTechnicianBtn">Request Technician</button>
+                        <button id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Find Trusted Local Technicians in Hubli</h1>
+                    <p class="hero-subtitle">Connect with verified plumbers, electricians, and other service professionals in your area</p>
+                    <div class="hero-search">
+                        <select id="serviceFilter" class="search-select">
+                            <option value="">All Services</option>
+                        </select>
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-city"></i>
+                </div>
+            </div>
+
+            <!-- Technicians Grid -->
+            <div class="technicians-container">
+                <h2 class="section-title">Available Technicians</h2>
+                <div class="technicians-grid" id="techniciansGrid">
+                    <!-- Technician cards will be loaded here -->
+                </div>
+                <div class="loading" id="loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i> Loading technicians...
+                </div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No technicians found</h3>
+                    <p>Try adjusting your search criteria or check back later.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicesSection" class="section">
+            <div class="services-content">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-wrench"></i>
+                        <h3>Plumbing</h3>
+                        <p>Expert plumbers for pipe repairs, installations, and maintenance</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Electrical</h3>
+                        <p>Certified electricians for wiring, repairs, and installations</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-snowflake"></i>
+                        <h3>AC Services</h3>
+                        <p>AC installation, repair, and maintenance by experienced technicians</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-hammer"></i>
+                        <h3>Carpentry</h3>
+                        <p>Skilled carpenters for furniture, doors, and interior work</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-paint-roller"></i>
+                        <h3>Painting</h3>
+                        <p>Professional painters for interior and exterior work</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-cogs"></i>
+                        <h3>General Repair</h3>
+                        <p>Multi-skilled technicians for various household repairs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="aboutSection" class="section">
+            <div class="about-content">
+                <h2 class="section-title">About Hubli Connect</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>Hubli Connect is your trusted platform for finding reliable local technicians in Hubli, Karnataka. We bridge the gap between residents and skilled professionals, ensuring quality service delivery.</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Verified Technicians</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-star"></i>
+                                <span>Rated & Reviewed</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-clock"></i>
+                                <span>Quick Response</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Trusted Service</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <h3 id="totalTechnicians">0</h3>
+                            <p>Technicians</p>
+                        </div>
+                        <div class="stat">
+                            <h3 id="totalServices">0</h3>
+                            <p>Services</p>
+                        </div>
+                        <div class="stat">
+                            <h3>24/7</h3>
+                            <p>Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" id="closeLoginModal">&times;</span>
+            <h2>Login to Hubli Connect</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="login-help">
+                    <p><strong>Admin Access:</strong> Use username "admin" and password "admin"</p>
+                    <p>Don't have an account? <a href="#" id="showSignupModal">Sign up here</a></p>
+                    <p><a href="#" id="showForgotPasswordModal">Forgot your password?</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close" id="closeSignupModal">&times;</span>
+            <h2>Join Hubli Connect</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupUsername">Username *</label>
+                    <input type="text" id="signupUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email *</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password *</label>
+                    <input type="password" id="signupPassword" name="password" required minlength="6">
+                    <small>Must be at least 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password *</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <div class="login-help">
+                    <p>Already have an account? <a href="#" id="showLoginFromSignup">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Email Verification Modal -->
+    <div class="modal" id="verificationModal">
+        <div class="modal-content">
+            <span class="close" id="closeVerificationModal">&times;</span>
+            <h2>Verify Your Email</h2>
+            <div id="verificationContent">
+                <div class="verification-pending" id="verificationPending">
+                    <i class="fas fa-envelope-open-text fa-3x" style="color: #007bff; margin-bottom: 1rem;"></i>
+                    <p>Please check your email and click the verification link to activate your account.</p>
+                    <p><strong>Email:</strong> <span id="pendingEmail"></span></p>
+                    <button class="form-btn secondary" id="resendVerificationBtn">
+                        <i class="fas fa-paper-plane"></i> Resend Email
+                    </button>
+                </div>
+                <div class="verification-manual" id="verificationManual" style="display: none;">
+                    <p>If email is not configured, use this token to verify:</p>
+                    <div class="token-display" id="verificationToken"></div>
+                    <form id="manualVerificationForm">
+                        <div class="form-group">
+                            <label for="verificationTokenInput">Verification Token</label>
+                            <input type="text" id="verificationTokenInput" name="token" required>
+                        </div>
+                        <button type="submit" class="form-btn">
+                            <i class="fas fa-check"></i> Verify Email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <span class="close" id="closeForgotPasswordModal">&times;</span>
+            <h2>Reset Password</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address *</label>
+                    <input type="email" id="forgotEmail" name="email" required>
+                    <small>We'll send you a password reset link</small>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-paper-plane"></i> Send Reset Link
+                </button>
+                <div class="login-help">
+                    <p>Remember your password? <a href="#" id="showLoginFromForgot">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="modal" id="resetPasswordModal">
+        <div class="modal-content">
+            <span class="close" id="closeResetPasswordModal">&times;</span>
+            <h2>Set New Password</h2>
+            <form id="resetPasswordForm">
+                <input type="hidden" id="resetToken" name="token">
+                <div class="form-group">
+                    <label for="newPassword">New Password *</label>
+                    <input type="password" id="newPassword" name="password" required minlength="6">
+                    <small>Must be at least 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password *</label>
+                    <input type="password" id="confirmNewPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-key"></i> Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Technician Details Modal -->
+    <div class="modal" id="technicianModal">
+        <div class="modal-content large">
+            <span class="close" id="closeTechnicianModal">&times;</span>
+            <div id="technicianDetails">
+                <!-- Technician details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Technician Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <span class="close" id="closeRequestModal">&times;</span>
+            <h2>Request New Technician</h2>
+            <form id="requestForm">
+                <div class="form-group">
+                    <label for="requesterEmail">Your Email *</label>
+                    <input type="email" id="requesterEmail" name="requesterEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="technicianName">Technician Name *</label>
+                    <input type="text" id="technicianName" name="technicianName" required>
+                </div>
+                <div class="form-group">
+                    <label for="technicianService">Service *</label>
+                    <select id="technicianService" name="technicianService" required>
+                        <option value="">Select Service</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="AC Technician">AC Technician</option>
+                        <option value="Carpenter">Carpenter</option>
+                        <option value="Painter">Painter</option>
+                        <option value="General Repair">General Repair</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="technicianPhone">Phone Number</label>
+                    <input type="tel" id="technicianPhone" name="technicianPhone">
+                </div>
+                <div class="form-group">
+                    <label for="technicianEmail">Email</label>
+                    <input type="email" id="technicianEmail" name="technicianEmail">
+                </div>
+                <div class="form-group">
+                    <label for="technicianAddress">Address</label>
+                    <input type="text" id="technicianAddress" name="technicianAddress">
+                </div>
+                <div class="form-group">
+                    <label for="technicianRating">Rating (1-5)</label>
+                    <select id="technicianRating" name="technicianRating">
+                        <option value="">Select Rating</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="technicianDescription">Description</label>
+                    <textarea id="technicianDescription" name="technicianDescription" rows="3" placeholder="Tell us about the technician's expertise and experience"></textarea>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                </button>
+                <p class="form-note">Your request will be reviewed by admin and added if approved.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content large">
+            <span class="close" id="closeAdminModal">&times;</span>
+            <h2>Admin Panel</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="technicians">Manage Technicians</button>
+                <button class="tab-btn" data-tab="requests">Pending Requests</button>
+            </div>
+            <div class="admin-content">
+                <div id="technicianTab" class="tab-content active">
+                    <div class="admin-actions">
+                        <button class="form-btn" id="addTechnicianBtn">
+                            <i class="fas fa-plus"></i> Add New Technician
+                        </button>
+                    </div>
+                    <div id="adminTechniciansList">
+                        <!-- Admin technicians list will be loaded here -->
+                    </div>
+                </div>
+                <div id="requestsTab" class="tab-content">
+                    <div id="adminRequestsList">
+                        <!-- Admin requests list will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Technician Modal (Admin) -->
+    <div class="modal" id="addTechnicianModal">
+        <div class="modal-content">
+            <span class="close" id="closeAddTechnicianModal">&times;</span>
+            <h2>Add New Technician</h2>
+            <form id="addTechnicianForm">
+                <div class="form-group">
+                    <label for="adminTechnicianName">Name *</label>
+                    <input type="text" id="adminTechnicianName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianService">Service *</label>
+                    <select id="adminTechnicianService" name="service" required>
+                        <option value="">Select Service</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="AC Technician">AC Technician</option>
+                        <option value="Carpenter">Carpenter</option>
+                        <option value="Painter">Painter</option>
+                        <option value="General Repair">General Repair</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianPhone">Phone *</label>
+                    <input type="tel" id="adminTechnicianPhone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianEmail">Email</label>
+                    <input type="email" id="adminTechnicianEmail" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianAddress">Address</label>
+                    <input type="text" id="adminTechnicianAddress" name="address">
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianImage">Image URL</label>
+                    <input type="url" id="adminTechnicianImage" name="image_url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianExperience">Experience (Years)</label>
+                    <input type="number" id="adminTechnicianExperience" name="experience_years" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="adminTechnicianDescription">Description</label>
+                    <textarea id="adminTechnicianDescription" name="description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-plus"></i> Add Technician
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-tools"></i> Hubli Connect</h3>
+                <p>Connecting Hubli residents with trusted local technicians.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li>Plumbing</li>
+                    <li>Electrical</li>
+                    <li>AC Services</li>
+                    <li>Carpentry</li>
+                    <li>Painting</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> info@hubliconnect.com</li>
+                    <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Hubli, Karnataka</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hubli Connect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
